@@ -26,9 +26,9 @@ def fetch(offset: int = 0, limit: int = PAGE_SIZE, url=BASE_URL) -> list[dict]:
     except requests.exceptions.RequestException as err:
         print(f"Error: {err}")
 
-def fetch_all() -> list[dict]:
+def fetch_all(offset_amt = 0) -> list[dict]:
     rows: list[dict] = []
-    offset = 0
+    offset = offset_amt
     while True:
         page = fetch(offset)
         rows.extend(page)
@@ -40,13 +40,14 @@ def fetch_all() -> list[dict]:
 def save_raw(rows: list[dict], raw_dir: Path = RAW_DIR) -> Path:
     raw_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    path = dir / f"traffic_incidents_{stamp}.json"
-    with path.open("w", encoding="utf-8") as f:
-        json.dump(rows, f)
+    filename = f"traffic_incidents_{stamp}.json"
+    path = raw_dir / filename
+    with path.open(mode="x", encoding="utf-8") as f:
+        json.dump(rows, f, indent=2)
     return path
 
 def main() -> None:
-    rows = fetch_all()
+    rows = fetch_all(65000)
     path = save_raw(rows, Path('src/test_raw'))
     print(f"Saved {len(rows):,} rows to {path}")
 
