@@ -1,0 +1,55 @@
+"""
+Pulls the Calgary Traffic Incidents data and saves the raw JSON.
+"""
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+BASE_URL = "https://data.calgary.ca/resource/35ra-9556.json"
+PAGE_SIZE = 10_000
+RAW_DIR = Path("data/raw")
+
+def fetch(offset: int = 0, limit: int = PAGE_SIZE, url=BASE_URL) -> list[dict]:
+    params = {
+        "$limit": limit,
+        "$offset": offset,
+        "$order": "start_dt_utc, id"
+    }
+    try:
+        resp = requests.get(BASE_URL, params=params, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        return data
+    except requests.exceptions.RequestException as err:
+        print(f"Error: {err}")
+
+def fetch_all() -> list[dict]:
+    rows: list[dict] = []
+    offset = 0
+    while True:
+        page = fetch(offset)
+        rows.extend(page)
+        if len(page) < PAGE_SIZE:  # when do you know you've reached the last page?
+            break
+        offset += PAGE_SIZE
+    return rows
+
+def save_raw(rows: list[dict], raw_dir: Path = RAW_DIR) -> Path:
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    path = dir / f"traffic_incidents_{stamp}.json"
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(rows, f)
+    return path
+
+def main() -> None:
+    rows = fetch_all()
+    path = save_raw(rows, Path('src/test_raw'))
+    print(f"Saved {len(rows):,} rows to {path}")
+
+
+if __name__ == "__main__":
+    main()
