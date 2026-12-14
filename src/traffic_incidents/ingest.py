@@ -1,5 +1,7 @@
 """
 Pulls the Calgary Traffic Incidents data and saves the raw JSON.
+
+- Raw files are timestamped and opened with mode 'x' so a pull is never overwritten.
 """
 
 import json
@@ -10,9 +12,10 @@ import requests
 
 BASE_URL = "https://data.calgary.ca/resource/35ra-9556.json"
 PAGE_SIZE = 10_000
-RAW_DIR = Path("data/raw")
+TEST_RAW_DATA_DIR = Path("data/test_raw")
+RAW_DATA_DIR = Path("data/raw")
 
-def fetch(offset: int = 0, limit: int = PAGE_SIZE, url='') -> list[dict]:
+def fetch(offset: int = 0, limit: int = PAGE_SIZE, url: str = BASE_URL) -> list[dict]:
     params = {
         "$limit": limit,
         "$offset": offset,
@@ -25,8 +28,9 @@ def fetch(offset: int = 0, limit: int = PAGE_SIZE, url='') -> list[dict]:
         return data
     except requests.exceptions.RequestException as err:
         print(f"Error: {err}")
+        raise
 
-def fetch_all(offset_amt = 0, url: str = '') -> list[dict]:
+def fetch_all(offset_amt = 0, url: str = BASE_URL) -> list[dict]:
     rows: list[dict] = []
     offset = offset_amt
     while True:
@@ -37,17 +41,18 @@ def fetch_all(offset_amt = 0, url: str = '') -> list[dict]:
         offset += PAGE_SIZE
     return rows
 
-def save_raw(rows: list[dict], raw_dir: Path = RAW_DIR, filename: str = "") -> Path:
+def save_raw(rows: list[dict], raw_dir: Path = RAW_DATA_DIR, filename: str = "unnamed_file") -> Path:
     raw_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = raw_dir / f"{filename}_{stamp}.json"
     with path.open(mode="x", encoding="utf-8") as f:
-        json.dump(rows, f, indent=2)
+            json.dump(rows, f, indent=2)
     return path
 
 def main() -> None:
-    rows = fetch_all(url="https://data.calgary.ca/api/v3/views/g2n2-qnvh/query.json")
-    path = save_raw(rows, Path('src/test_raw'), filename='quadrants_test.json')
+    out_filename = 'test_out_file'
+    rows = fetch_all(url=BASE_URL)
+    path = save_raw(rows, TEST_RAW_DATA_DIR, filename=out_filename)
     print(f"Saved {len(rows):,} rows to {path}")
 
 
