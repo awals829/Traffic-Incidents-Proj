@@ -16,6 +16,9 @@ TEST_RAW_DATA_DIR = Path("data/test_raw")
 RAW_DATA_DIR = Path("data/raw")
 
 def fetch(offset: int = 0, limit: int = PAGE_SIZE, url: str = BASE_URL) -> list[dict]:
+    # These params are tentative parameters for the API. In the future, queries may not support them, 
+    # they may be renamed, or they may be removed entirely. 
+    # If that happens, this function will need to be updated.
     params = {
         "$limit": limit,
         "$offset": offset,
