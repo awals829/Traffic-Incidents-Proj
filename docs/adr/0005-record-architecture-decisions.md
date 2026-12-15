@@ -1,4 +1,4 @@
-# 1. Record architecture decisions
+# 5. Record architecture decisions
 
 Date: 2026-12-15
 

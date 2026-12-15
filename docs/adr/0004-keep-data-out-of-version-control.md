@@ -1,4 +1,4 @@
-# 5. Keep data out of version control
+# 4. Keep data out of version control
 
 Date: 2026-12-14
 

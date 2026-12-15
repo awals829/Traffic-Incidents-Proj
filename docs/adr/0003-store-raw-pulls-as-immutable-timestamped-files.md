@@ -1,4 +1,4 @@
-# 4. Store raw pulls as immutable, timestamped files
+# 3. Store raw pulls as immutable, timestamped files
 
 Date: 2026-12-14
 

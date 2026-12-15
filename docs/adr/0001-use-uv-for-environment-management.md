@@ -1,4 +1,4 @@
-# 2. Use uv for environment management
+# 1. Use uv for environment management
 
 Date: 2026-12-10
 

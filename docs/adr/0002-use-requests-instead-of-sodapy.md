@@ -1,4 +1,4 @@
-# 3. Use requests instead of sodapy
+# 2. Use requests instead of sodapy
 
 Date: 2026-12-10
 
