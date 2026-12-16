@@ -2,7 +2,7 @@
 name = "traffic-incidents"
 version = "0.1.0"
 description = "Traffic incident data project"
-readme = "./docs/adr/README.md"
+readme = "README.md"
 
 requires-python = ">=3.13"
 dependencies = [
