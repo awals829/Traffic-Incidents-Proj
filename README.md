@@ -28,7 +28,7 @@ v
 Map
 ```
 
-- **Current Testing Data Source:** [Traffic Incidents dataset](https://data.calgary.ca/Transportation-Transit/Traffic-Incidents/35ra-9556/about_data) ([Socrata API docs](https://dev.socrata.com/foundry/data.calgary.ca/35ra-9556))
+- **Current Testing Data Source:** [Traffic Incidents dataset](https://data.calgary.ca/Transportation-Transit/Traffic-Incidents/35ra-9556/about_data)
 - **Ingest:** Python with `requests`, managed with `uv`
 - **Warehouse:** DuckDB
 - **Transform and test:** dbt (`dbt-duckdb`)
