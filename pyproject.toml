@@ -2,10 +2,11 @@
 name = "traffic-incidents"
 version = "0.1.0"
 description = "Traffic incident data project"
-readme = "README.md"
+readme = "./docs/adr/README.md"
 
 requires-python = ">=3.13"
 dependencies = [
+    "duckdb>=2.0.1",
     "ipykernel>=7.4.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
