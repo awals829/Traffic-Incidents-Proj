@@ -20,3 +20,9 @@ The `data/` directory is listed in `.gitignore`. Only code and configuration are
 - The repository stays small and its history is about code.
 - A fresh clone has no data; the ingest script must be run first.
 - Past snapshots exist only on the machine that pulled them, not in git history.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)

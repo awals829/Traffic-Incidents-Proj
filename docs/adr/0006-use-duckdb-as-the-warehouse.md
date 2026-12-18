@@ -24,3 +24,9 @@ We will use DuckDB through the `dbt-duckdb` adapter.
 - It is not a multi-user server, so it cannot directly back a live web application.
 - If spatial work outgrows it, PostgreSQL + PostGIS is the planned path; revisit
   this when spatial joins begin.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)

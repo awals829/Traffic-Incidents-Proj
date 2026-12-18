@@ -22,3 +22,9 @@ We will call the API directly with `requests` and remove sodapy as a dependency.
 - Paging and query parameters are built by hand, so the request logic is
   visible and testable.
 - Any future API changes must be handled in our own code rather than by a client library.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)

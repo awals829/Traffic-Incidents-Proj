@@ -23,3 +23,9 @@ Raw files are never edited after they are written.
 - Every downstream model can be rebuilt from untouched source data.
 - An accidental overwrite fails loudly instead of silently losing data.
 - Disk use grows with every run; a retention or cleanup policy will be needed later.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)

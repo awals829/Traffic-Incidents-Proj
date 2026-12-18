@@ -23,3 +23,9 @@ We will use uv to manage the virtual environment and dependencies, declared in
 - `uv.lock` pins exact versions, so the environment can be rebuilt identically.
 - Contributors need uv installed. `pyproject.toml` is a standard format, so moving
   to another tool later is possible.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)

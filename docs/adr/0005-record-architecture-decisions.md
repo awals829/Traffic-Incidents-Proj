@@ -21,3 +21,9 @@ Record project decisions in a subset of the Architecture Decision Records format
 - Each decision's reasoning is versioned alongside the code.
 - Changing a decision means writing a new ADR that supersedes the old one, which keeps the history readable.
 - Small overhead per decision; trivial choices should not get an ADR.
+
+---
+
+<br>
+
+Back to main table [ADR Table](0000_ADR_TABLE.md)
